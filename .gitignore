@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build & Release Artifacts
+build/
+dist/
+dist-portable/
+release/
+public/radar-portable.bin
+public/RADAR-Audit-Ledger-Portable.html
+*.zip
+server.js
+
+# Coverage & Logs
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & Credentials
+.env
+.env.*
+!.env.example
+
+# AI Studio / Editor / OS Artifacts
+.aistudio/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

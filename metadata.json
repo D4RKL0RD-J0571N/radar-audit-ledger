@@ -1,0 +1,6 @@
+{
+  "name": "RADAR Audit & Ledger",
+  "description": "Motor independiente de auditoría financiera y logística para libros Excel RADAR de control de importaciones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
