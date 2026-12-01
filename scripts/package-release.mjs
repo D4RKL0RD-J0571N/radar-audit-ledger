@@ -32,8 +32,14 @@ function createZip(sourceGlobOrDir, destZip) {
     execSync(`powershell -NoProfile -Command "${psCmd}"`, { cwd: rootDir, stdio: 'inherit' });
   } else {
     const isWildcard = sourceGlobOrDir.endsWith('*');
-    const targetDir = isWildcard ? path.dirname(sourceGlobOrDir) : sourceGlobOrDir;
-    execSync(`cd "${targetDir}" && zip -r "${destZip}" .`, { stdio: 'inherit' });
+    const cleanPath = isWildcard ? path.dirname(sourceGlobOrDir) : sourceGlobOrDir;
+    if (!isWildcard && fs.statSync(cleanPath).isFile()) {
+      execSync(`cd "${path.dirname(cleanPath)}" && zip "${destZip}" "${path.basename(cleanPath)}"`, {
+        stdio: 'inherit',
+      });
+    } else {
+      execSync(`cd "${cleanPath}" && zip -r "${destZip}" .`, { stdio: 'inherit' });
+    }
   }
 }
 
